@@ -1,0 +1,31 @@
+run_id : 47578439986
+run_no : 7
+sha    : 26e8a2d298e68349ea44a3c1fd06eeaaaab32dfc
+at     : 2026-12-05T22:54:48Z
+----- last 150 lines -----
+repack-manager	Prepare signing inputs	﻿2026-12-05T22:54:29.9629553Z ##[group]Run if [ "push" = "pull_request" ]; then
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9629943Z ^[[36;1mif [ "push" = "pull_request" ]; then^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9630257Z ^[[36;1m  echo "$PR_KEYSTORE" | base64 -d > pr-key.jks^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9630594Z ^[[36;1m  echo "SIGN_KEYSTORE_FILE=pr-key.jks" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9631096Z ^[[36;1m  echo "SIGN_KEY_ALIAS=pr-key" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9631447Z ^[[36;1m  echo "SIGN_KEYSTORE_PASSWORD=$PR_KEYSTORE_PASSWORD" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9631827Z ^[[36;1m  echo "SIGN_KEY_PASSWORD=$PR_KEY_PASSWORD" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9632122Z ^[[36;1melse^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9632333Z ^[[36;1m  test -n "$PROD_KEYSTORE"^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9632604Z ^[[36;1m  echo "$PROD_KEYSTORE" | base64 -d > key.jks^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9632919Z ^[[36;1m  echo "SIGN_KEYSTORE_FILE=key.jks" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9633250Z ^[[36;1m  echo "SIGN_KEY_ALIAS=$PROD_KEY_ALIAS" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9633618Z ^[[36;1m  echo "SIGN_KEYSTORE_PASSWORD=$PROD_KEYSTORE_PASSWORD" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9634059Z ^[[36;1m  echo "SIGN_KEY_PASSWORD=$PROD_KEY_PASSWORD" >> $GITHUB_ENV^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9634358Z ^[[36;1mfi^[[0m
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9662691Z shell: /usr/bin/bash -e {0}
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9663113Z env:
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9663311Z   PR_KEYSTORE: 
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9663525Z   PR_KEYSTORE_PASSWORD: 
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9663753Z   PR_KEY_PASSWORD: 
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9663948Z   PROD_KEYSTORE: 
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9664152Z   PROD_KEY_ALIAS: 
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9664354Z   PROD_KEYSTORE_PASSWORD: 
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9664566Z   PROD_KEY_PASSWORD: 
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9664775Z ##[endgroup]
+repack-manager	Prepare signing inputs	2026-12-05T22:54:29.9722756Z ##[error]Process completed with exit code 1.
