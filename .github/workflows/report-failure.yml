@@ -1,0 +1,53 @@
+name: Report build failure
+
+# Build Manager ফেল করলে শেষ ১৫০ লাইন লগ `ci-logs` ব্রাঞ্চে last-failure.txt হিসেবে push হয়।
+# উদ্দেশ্য: ফোন থেকে লগ কপি-পেস্ট না করেই কারণ দেখা যায়।
+
+on:
+  workflow_run:
+    workflows: ["Build Manager"]
+    types: [completed]
+
+jobs:
+  report:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Collect failure log
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_NO: ${{ github.event.workflow_run.run_number }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -u
+          mkdir -p "$RUNNER_TEMP/lr" && cd "$RUNNER_TEMP/lr"
+          gh run view "$RUN_ID" --repo "$REPO" --log-failed > full.log 2>&1 || true
+          {
+            echo "run_id : $RUN_ID"
+            echo "run_no : $RUN_NO"
+            echo "sha    : $SHA"
+            echo "at     : $(date -u +%FT%TZ)"
+            echo "----- last 150 lines -----"
+            tail -150 full.log
+          } > last-failure.txt
+          echo "captured $(wc -l < last-failure.txt) lines"
+
+      - name: Push log to ci-logs branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          cd "$RUNNER_TEMP/lr"
+          git init -q
+          git config user.name "ci-log-bot"
+          git config user.email "ci-log-bot@users.noreply.github.com"
+          git add last-failure.txt
+          git commit -qm "ci: failure log"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:ci-logs
+          echo "pushed to branch ci-logs"
