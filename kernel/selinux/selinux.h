@@ -5,8 +5,10 @@
 #include <linux/version.h>
 #include <linux/cred.h>
 
-#define KERNEL_SU_DOMAIN "ksu"
-#define KERNEL_SU_FILE "ksu_file"
+// Neutral names: the policy file type/domain must not carry the upstream
+// "ksu"/"ksu_file" labels, otherwise probing /sys/fs/selinux recognises them.
+#define KERNEL_SU_DOMAIN "dusk"
+#define KERNEL_SU_FILE "dusk_file"
 
 #define KERNEL_SU_CONTEXT "u:r:" KERNEL_SU_DOMAIN ":s0"
 #define KSU_FILE_CONTEXT "u:object_r:" KERNEL_SU_FILE ":s0"
