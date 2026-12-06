@@ -20,16 +20,13 @@ fun getGitCommitCount(): Int {
     return process.inputStream.bufferedReader().use { it.readText().trim().toInt() }
 }
 
-fun getGitDescribe(): String {
-    val process = Runtime.getRuntime().exec(arrayOf("git", "describe", "--tags", "--always"))
-    return process.inputStream.bufferedReader().use { it.readText().trim() }
-}
-
 fun getVersionCode(): Int {
     val commitCount = getGitCommitCount()
     return 30000 + commitCount
 }
 
+// A neutral, ordinary looking version name: this build is a private manager,
+// not KernelSU, and the version must not hint at the upstream project.
 fun getVersionName(): String {
-    return getGitDescribe()
+    return "5.5.5"
 }
