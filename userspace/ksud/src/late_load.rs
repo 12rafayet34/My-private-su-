@@ -144,23 +144,46 @@ fn apply_susfs_defaults() {
     }
 }
 
-/// Best-effort: load a staged SUSFS LKM next to kernelsu.ko and apply defaults.
+/// Best-effort: load SUSFS LKM -- staged on disk, else embedded inside ksud --
+/// then apply the default hide profile. Any failure leaves root untouched.
 fn try_load_susfs() {
     if std::path::Path::new("/proc/susfs_path").exists() {
         info!("susfs: already active");
         apply_susfs_defaults();
         return;
     }
-    let Some(ko) = find_susfs_ko() else {
-        info!("susfs: no staged LKM found, skipping");
-        return;
-    };
-    match crate::debug::insmod(&ko, &["expose_proc=1".to_string()]) {
-        Ok(()) => {
-            info!("susfs: loaded {}", ko.display());
-            apply_susfs_defaults();
+    if let Some(ko) = find_susfs_ko() {
+        match crate::debug::insmod(&ko, &["expose_proc=1".to_string()]) {
+            Ok(()) => {
+                info!("susfs: loaded staged {}", ko.display());
+                apply_susfs_defaults();
+            }
+            Err(e) => warn!("susfs: staged load {} failed: {e:#}", ko.display()),
         }
-        Err(e) => warn!("susfs: load {} failed: {e:#}", ko.display()),
+        return;
+    }
+    // Fallback: the SUSFS LKM embedded in ksud assets (no external file needed).
+    match assets::get_asset_data("susfs_guard_lkm-android14-6.1.ko") {
+        Ok(bytes) => {
+            let tmp = "/dev/.susfs_lkm.ko";
+            if let Err(e) = std::fs::write(tmp, &bytes) {
+                warn!("susfs: write embedded LKM failed: {e}");
+                return;
+            }
+            let res = crate::debug::insmod(
+                std::path::Path::new(tmp),
+                &["expose_proc=1".to_string()],
+            );
+            let _ = std::fs::remove_file(tmp);
+            match res {
+                Ok(()) => {
+                    info!("susfs: loaded embedded LKM");
+                    apply_susfs_defaults();
+                }
+                Err(e) => warn!("susfs: embedded load failed: {e:#}"),
+            }
+        }
+        Err(_) => info!("susfs: no staged or embedded LKM"),
     }
 }
 

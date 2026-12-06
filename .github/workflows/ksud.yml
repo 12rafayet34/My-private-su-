@@ -30,6 +30,13 @@ jobs:
         cp aarch64-android*-lkm/*_kernelsu.ko ./userspace/ksud/bin/aarch64/
         cp x86_64-android*-lkm/*_kernelsu.ko ./userspace/ksud/bin/x86_64/
     
+    - name: Fetch SUSFS addon LKM (aarch64)
+      if: ${{ inputs.target == 'aarch64-linux-android' }}
+      run: |
+        curl -fsSL -o ./userspace/ksud/bin/aarch64/susfs_guard_lkm-android14-6.1.ko \
+          https://github.com/inforcqb/susfs4ksu-for-lkm/releases/download/ver2.3.0/susfs_guard_lkm-android14-6.1.ko
+        ls -l ./userspace/ksud/bin/aarch64/susfs_guard_lkm-android14-6.1.ko
+
     - name: Prepare ksuinit
       if: ${{ inputs.pack_ksuinit }}
       run: |
