@@ -98,13 +98,50 @@ fn enable_selinux_hide() {
     }
 }
 
+/// Stock KernelSU artefacts that earlier builds of this manager left behind:
+/// /data/adb/ksu, /data/adb/ksud, /data/adb/modules and /data/adb/modules_update.
+/// Scanners look for exactly those names, so migrate whatever is still useful
+/// and delete the rest. Runs on every late load, so removals stick.
+fn cleanup_legacy_paths() {
+    for (legacy, private) in [
+        ("/data/adb/modules", defs::MODULE_DIR),
+        ("/data/adb/modules_update", defs::MODULE_UPDATE_DIR),
+    ] {
+        let Ok(entries) = std::fs::read_dir(legacy) else {
+            continue;
+        };
+        for entry in entries.flatten() {
+            let target = std::path::Path::new(private).join(entry.file_name());
+            if target.exists() {
+                continue;
+            }
+            if let Err(e) = std::fs::rename(entry.path(), &target) {
+                warn!("legacy {} migrate failed: {e}", entry.path().display());
+            }
+        }
+        if std::fs::remove_dir(legacy).is_ok() {
+            info!("legacy dir {legacy} removed");
+        }
+    }
+
+    if std::fs::remove_file("/data/adb/ksud").is_ok() {
+        info!("legacy daemon copy /data/adb/ksud removed");
+    }
+    for sub in ["bin", "lib", "log", "profile", "module_configs"] {
+        let _ = std::fs::remove_dir_all(format!("/data/adb/ksu/{sub}"));
+    }
+    if std::fs::remove_dir("/data/adb/ksu").is_ok() {
+        info!("legacy dir /data/adb/ksu removed");
+    }
+}
+
 /// Locate a staged SUSFS addon LKM (susfs_guard_lkm-*.ko).
 fn find_susfs_ko() -> Option<std::path::PathBuf> {
     for dir in [
         "/data/adb/loader",
         "/data/local/tmp",
         "/data/adb/dusk/bin",
-        "/data/adb/modules",
+        "/data/adb/pmods",
     ] {
         let Ok(rd) = std::fs::read_dir(dir) else { continue };
         for e in rd.flatten() {
@@ -146,8 +183,8 @@ fn apply_susfs_defaults() {
     for path in [
         "/data/adb/dusk",
         "/data/adb/.dusk",
-        "/data/adb/ksud",
-        "/data/adb/ksu",
+        "/data/adb/pmods",
+        "/data/adb/pmods_update",
         "/data/local/tmp/ksud",
         "/data/user_de/0/build.bytes.temproot",
     ] {
@@ -320,6 +357,9 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
 
     // 13. Execute boot-completed stage scripts (non-blocking)
     init_event::run_stage("boot-completed", ScriptWait::NoWait);
+
+    // Drop stock-path leftovers before they get noticed by scanners.
+    cleanup_legacy_paths();
 
     // SUSFS addon (optional): load if staged, then apply default hide rules
     try_load_susfs();
