@@ -1,0 +1,89 @@
+name: Release latest APK
+
+# Two overlapping Build Manager runs can publish out of order: an older commit
+# finishes last and overwrites the rolling "prerelease" with stale bits. This
+# workflow runs after Build Manager and only publishes the artifact of the run
+# that matches the current head of main, so the release always tracks main.
+on:
+  workflow_run:
+    workflows: ["Build Manager"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Resolve build run for the current head
+        id: resolve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          head="$(git rev-parse HEAD)"
+          if [ "$EVENT" = "workflow_run" ]; then
+            sha="$RUN_SHA"
+            rid="$RUN_ID"
+          else
+            sha="$head"
+            rid=""
+          fi
+          echo "head=$head build=$sha"
+          if [ "$sha" != "$head" ]; then
+            echo "Stale build for $sha, current head is $head - skipping publish."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -z "$rid" ]; then
+            rid="$(gh run list --workflow 'Build Manager' --branch main --limit 30 \
+                    --json databaseId,headSha,conclusion \
+                    --jq "[.[] | select(.headSha == \"$head\" and .conclusion == \"success\")][0].databaseId")"
+          fi
+          if [ -z "$rid" ] || [ "$rid" = "null" ]; then
+            echo "No successful Build Manager run for $head yet - skipping publish."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "id=$rid" >> "$GITHUB_OUTPUT"
+
+      - name: Download APK
+        if: steps.resolve.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh run download "${{ steps.resolve.outputs.id }}" -n manager -D dist
+          find dist -name '*.apk' -maxdepth 2 -print
+
+      - name: Reset rolling prerelease
+        if: steps.resolve.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin :refs/tags/prerelease 2>/dev/null || true
+          gh release delete prerelease --yes 2>/dev/null || true
+
+      - name: Publish prerelease APK
+        if: steps.resolve.outputs.skip != '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: prerelease
+          name: prerelease
+          files: dist/*.apk
+          prerelease: true
+          make_latest: false
+          generate_release_notes: true
