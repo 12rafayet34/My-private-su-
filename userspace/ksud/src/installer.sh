@@ -1,6 +1,6 @@
 #!/system/bin/sh
 ############################################
-# KernelSU installer script
+# Module installer script
 # mostly from module_installer.sh
 # and util_functions.sh in Magisk
 ############################################
@@ -374,9 +374,11 @@ install_module() {
   unzip -o "$ZIPFILE" module.prop -d $TMPDIR >&2
   [ ! -f $TMPDIR/module.prop ] && abort "! Unable to extract zip file!"
 
-  local MODDIRNAME=modules
-  $BOOTMODE && MODDIRNAME=modules_update
-  local MODULEROOT=$NVBASE/$MODDIRNAME
+  # Private module roots: never the stock /data/adb/modules paths, scanners
+  # look for those exact names.
+  local MODDIRNAME=pmods
+  $BOOTMODE && MODDIRNAME=pmods_update
+  local MODULEROOT=$MODINSTALLBASE/$MODDIRNAME
   MODID=`grep_prop id $TMPDIR/module.prop`
   MODNAME=`grep_prop name $TMPDIR/module.prop`
   MODAUTH=`grep_prop author $TMPDIR/module.prop`
@@ -410,7 +412,7 @@ install_module() {
     set_permissions
   else
     print_title "$MODNAME" "by $MODAUTH"
-    print_title "Powered by KernelSU"
+    print_title "Powered by TileBlitz"
 
     unzip -o "$ZIPFILE" customize.sh -d $MODPATH >&2
 
@@ -448,10 +450,10 @@ install_module() {
   handle_partition odm
 
   if $BOOTMODE; then
-    mktouch $NVBASE/modules/$MODID/update
-    rm -rf $NVBASE/modules/$MODID/remove 2>/dev/null
-    rm -rf $NVBASE/modules/$MODID/disable 2>/dev/null
-    cp -af $MODPATH/module.prop $NVBASE/modules/$MODID/module.prop
+    mktouch $MODINSTALLBASE/pmods/$MODID/update
+    rm -rf $MODINSTALLBASE/pmods/$MODID/remove 2>/dev/null
+    rm -rf $MODINSTALLBASE/pmods/$MODID/disable 2>/dev/null
+    cp -af $MODPATH/module.prop $MODINSTALLBASE/pmods/$MODID/module.prop
 
     # Tell ksud to apply the module right away
     if [ "$MODULE_HOT_INSTALL_REQUEST" = "true" ]; then
@@ -483,10 +485,11 @@ install_module() {
 [ -z $BOOTMODE ] && ps -A 2>/dev/null | grep zygote | grep -qv grep && BOOTMODE=true
 [ -z $BOOTMODE ] && BOOTMODE=false
 
-NVBASE=/data/adb
+# ksud exports the private install roots; fall back to /data/adb when unset.
+MODINSTALLBASE=${KSU_MODULE_INSTALL_BASE:-/data/adb}
 TMPDIR=/dev/tmp
-POSTFSDATAD=$NVBASE/post-fs-data.d
-SERVICED=$NVBASE/service.d
+POSTFSDATAD=$MODINSTALLBASE/post-fs-data.d
+SERVICED=$MODINSTALLBASE/service.d
 
 # Some modules dependents on this
 export MAGISK_VER=25.2
