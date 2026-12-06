@@ -218,6 +218,8 @@ jobs:
     needs: [build-manager, build-ksud, generate-key]
     if: always() && needs.build-manager.result == 'success' && needs.build-ksud.result == 'success' && needs.generate-key.result == 'success'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -325,6 +327,25 @@ jobs:
         with:
           name: manager
           path: dist/*.apk
+
+      - name: Reset rolling prerelease
+        if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push origin :refs/tags/prerelease 2>/dev/null || true
+          gh release delete prerelease --yes 2>/dev/null || true
+
+      - name: Publish prerelease APK
+        if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: prerelease
+          name: prerelease
+          files: dist/*.apk
+          prerelease: true
+          make_latest: false
+          generate_release_notes: true
 
       - name: Upload to telegram
         if: github.event_name != 'pull_request' && steps.need_upload.outputs.UPLOAD == 'true'
