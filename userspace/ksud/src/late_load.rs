@@ -70,6 +70,100 @@ fn dump_last_panic() {
     }
 }
 
+/// Locate a staged SUSFS addon LKM (susfs_guard_lkm-*.ko).
+fn find_susfs_ko() -> Option<std::path::PathBuf> {
+    for dir in [
+        "/data/adb/loader",
+        "/data/local/tmp",
+        "/data/adb/dusk/bin",
+        "/data/adb/modules",
+    ] {
+        let Ok(rd) = std::fs::read_dir(dir) else { continue };
+        for e in rd.flatten() {
+            let p = e.path();
+            let named_susfs = p
+                .file_name()
+                .map(|n| n.to_string_lossy().contains("susfs"))
+                .unwrap_or(false);
+            if named_susfs && p.extension().is_some_and(|x| x == "ko") {
+                return Some(p);
+            }
+            if !named_susfs || !p.is_dir() {
+                continue;
+            }
+            if let Ok(sub) = std::fs::read_dir(&p) {
+                for s in sub.flatten() {
+                    let sp = s.path();
+                    if sp.extension().is_some_and(|x| x == "ko") {
+                        return Some(sp);
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+
+fn susfs_write(node: &str, cmd: &str) {
+    let _ = std::fs::write(node, cmd.as_bytes());
+}
+
+/// Conservative default hide profile for the SUSFS LKM (/proc/susfs_*).
+fn apply_susfs_defaults() {
+    susfs_write("/proc/susfs_hide_modules", "add kernelsu\n");
+    susfs_write("/proc/susfs_hide_modules", "add susfs_guard_lkm\n");
+    susfs_write("/proc/susfs_hide_mounts", "set /data/adb/ /data/local/tmp/\n");
+    susfs_write("/proc/susfs_avc_spoof", "1\n");
+    susfs_write("/proc/susfs_enable_log", "0\n");
+    for path in [
+        "/data/adb/dusk",
+        "/data/adb/.dusk",
+        "/data/adb/ksud",
+        "/data/adb/ksu",
+        "/data/local/tmp/ksud",
+        "/data/user_de/0/build.bytes.temproot",
+    ] {
+        susfs_write("/proc/susfs_path", &format!("add {path}\n"));
+    }
+    if let Ok(apps) = std::fs::read_dir("/data/app") {
+        for a in apps.flatten() {
+            if !a.file_name().to_string_lossy().starts_with("~~") {
+                continue;
+            }
+            if let Ok(sub) = std::fs::read_dir(a.path()) {
+                for s in sub.flatten() {
+                    if s.file_name().to_string_lossy().starts_with("com.acme.tileblitz") {
+                        susfs_write(
+                            "/proc/susfs_path",
+                            &format!("add {}\n", s.path().to_string_lossy()),
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Best-effort: load a staged SUSFS LKM next to kernelsu.ko and apply defaults.
+fn try_load_susfs() {
+    if std::path::Path::new("/proc/susfs_path").exists() {
+        info!("susfs: already active");
+        apply_susfs_defaults();
+        return;
+    }
+    let Some(ko) = find_susfs_ko() else {
+        info!("susfs: no staged LKM found, skipping");
+        return;
+    };
+    match crate::debug::insmod(&ko, &["expose_proc=1".to_string()]) {
+        Ok(()) => {
+            info!("susfs: loaded {}", ko.display());
+            apply_susfs_defaults();
+        }
+        Err(e) => warn!("susfs: load {} failed: {e:#}", ko.display()),
+    }
+}
+
 pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Result<()> {
     utils::daemonize(false)?;
     info!("late-load command triggered!");
@@ -172,6 +266,9 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
 
     // 13. Execute boot-completed stage scripts (non-blocking)
     init_event::run_stage("boot-completed", ScriptWait::NoWait);
+
+    // SUSFS addon (optional): load if staged, then apply default hide rules
+    try_load_susfs();
 
     // 14. Restart Manager so it gets a fresh ksu fd from the newly loaded kernel module
     info!("Restarting KernelSU Manager {package_name}...");
