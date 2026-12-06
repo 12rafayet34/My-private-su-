@@ -70,6 +70,34 @@ fn dump_last_panic() {
     }
 }
 
+/// Enable the kernel's selinux_hide feature, which sanitizes
+/// /sys/fs/selinux status/access replies for app UIDs.
+///
+/// A late load always reloads the policy, so the status counters
+/// (sequence/policyload/avd seqno) are no longer stock and scanners can see
+/// the reload. The hook serves the pre-reload values instead. It only exists
+/// while this module is loaded, so it has to be re-enabled on every late load;
+/// the value is also persisted to the feature config so the Manager switch
+/// reflects reality.
+fn enable_selinux_hide() {
+    use crate::feature_id::FeatureId;
+
+    let id = FeatureId::SelinuxHide as u32;
+
+    let mut config = crate::feature::load_binary_config().unwrap_or_default();
+    if config.get(&id).copied().unwrap_or(0) != 1 {
+        config.insert(id, 1);
+        if let Err(e) = crate::feature::save_binary_config(&config) {
+            warn!("selinux_hide: persist feature config failed: {e:#}");
+        }
+    }
+
+    match crate::ksucalls::set_feature(id, 1) {
+        Ok(()) => info!("selinux_hide: enabled (policy reload hidden from apps)"),
+        Err(e) => warn!("selinux_hide: enable failed: {e:#}"),
+    }
+}
+
 /// Locate a staged SUSFS addon LKM (susfs_guard_lkm-*.ko).
 fn find_susfs_ko() -> Option<std::path::PathBuf> {
     for dir in [
@@ -266,6 +294,9 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
     if let Err(e) = crate::feature::init_features() {
         warn!("init features failed: {e}");
     }
+
+    // The policy was reloaded by this late load; hide the reload counters.
+    enable_selinux_hide();
 
     // 8. Execute late-load stage scripts with a shared boot deadline
     let wait = ScriptWait::Until(Instant::now() + defs::BOOT_STAGE_TIMEOUT);
