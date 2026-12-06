@@ -98,18 +98,17 @@ fn enable_selinux_hide() {
     }
 }
 
-/// Stock KernelSU artefacts that earlier builds of this manager left behind:
-/// /data/adb/ksu, /data/adb/ksud, /data/adb/modules and /data/adb/modules_update.
-/// Scanners look for exactly those names, so migrate whatever is still useful
-/// and delete the rest. Runs on every late load, so removals stick.
-fn cleanup_legacy_paths() {
-    for (legacy, private) in [
-        ("/data/adb/modules", defs::MODULE_DIR),
-        ("/data/adb/modules_update", defs::MODULE_UPDATE_DIR),
-    ] {
-        let Ok(entries) = std::fs::read_dir(legacy) else {
-            continue;
-        };
+/// Move the contents of a real legacy directory into the private one, then drop
+/// the legacy directory so it can be replaced by a symlink.
+fn migrate_dir(legacy: &str, private: &str) {
+    let Ok(meta) = std::fs::symlink_metadata(legacy) else {
+        return;
+    };
+    if meta.file_type().is_symlink() || !meta.is_dir() {
+        return;
+    }
+    let _ = std::fs::create_dir_all(private);
+    if let Ok(entries) = std::fs::read_dir(legacy) {
         for entry in entries.flatten() {
             let target = std::path::Path::new(private).join(entry.file_name());
             if target.exists() {
@@ -119,20 +118,50 @@ fn cleanup_legacy_paths() {
                 warn!("legacy {} migrate failed: {e}", entry.path().display());
             }
         }
-        if std::fs::remove_dir(legacy).is_ok() {
-            info!("legacy dir {legacy} removed");
+    }
+    if std::fs::remove_dir(legacy).is_err() {
+        let _ = std::fs::remove_dir_all(legacy);
+    }
+}
+
+fn link_path(link: &str, target: &str) {
+    if let Ok(meta) = std::fs::symlink_metadata(link) {
+        if meta.file_type().is_symlink() {
+            return;
+        }
+        if meta.is_dir() {
+            let _ = std::fs::remove_dir_all(link);
+        } else {
+            let _ = std::fs::remove_file(link);
         }
     }
+    if let Err(e) = std::fs::symlink(target, link) {
+        warn!("cannot link {link} -> {target}: {e}");
+    }
+}
 
-    if std::fs::remove_file("/data/adb/ksud").is_ok() {
-        info!("legacy daemon copy /data/adb/ksud removed");
+/// Modules (Zygisk Next, Vector, ...) hardcode the stock KernelSU paths:
+/// /data/adb/modules/<id>, /data/adb/ksu/bin, /data/adb/ksud. Our real data
+/// lives in the private dirs, so expose the stock names as symlinks - modules
+/// keep working, and app scanners cannot read /data/adb anyway (it is root
+/// only), while SUSFS hides the paths from anything that could.
+fn link_legacy_paths() {
+    for (legacy, private) in [
+        ("/data/adb/modules", "/data/adb/pmods"),
+        ("/data/adb/modules_update", "/data/adb/pmods_update"),
+        ("/data/adb/ksu", "/data/adb/dusk"),
+    ] {
+        migrate_dir(legacy, private);
+        link_path(legacy, private);
     }
-    for sub in ["bin", "lib", "log", "profile", "module_configs"] {
-        let _ = std::fs::remove_dir_all(format!("/data/adb/ksu/{sub}"));
+
+    // A stale copy of the daemon used to live here; point it at the private one.
+    if let Ok(meta) = std::fs::symlink_metadata("/data/adb/ksud")
+        && !meta.file_type().is_symlink()
+    {
+        let _ = std::fs::remove_file("/data/adb/ksud");
     }
-    if std::fs::remove_dir("/data/adb/ksu").is_ok() {
-        info!("legacy dir /data/adb/ksu removed");
-    }
+    link_path("/data/adb/ksud", "/data/adb/.dusk");
 }
 
 /// Locate a staged SUSFS addon LKM (susfs_guard_lkm-*.ko).
@@ -304,6 +333,10 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
 
     crate::hot_install::clean_trash();
 
+    // Compat: modules resolve /data/adb/modules, /data/adb/ksu and /data/adb/ksud
+    // by name, so expose the private dirs under those names before any script runs.
+    link_legacy_paths();
+
     // 5. Handle module updates
     if let Err(e) = handle_updated_modules() {
         warn!("handle updated modules failed: {e}");
@@ -335,31 +368,32 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
     // The policy was reloaded by this late load; hide the reload counters.
     enable_selinux_hide();
 
-    // 8. Execute late-load stage scripts with a shared boot deadline
+    // 8. Run the real post-fs-data stage. Module daemons such as zygiskd are
+    // started there, and this late load is the only chance to run it this boot;
+    // it also runs the metamodule post-fs-data script and post-mount stage.
     let wait = ScriptWait::Until(Instant::now() + defs::BOOT_STAGE_TIMEOUT);
+    if let Err(e) = init_event::on_post_fs_data() {
+        warn!("post-fs-data stage failed: {e}");
+    }
+
+    // 9. Execute late-load stage scripts with a shared boot deadline
     init_event::run_stage("late-load", wait);
 
-    // 9. Load system.prop
+    // 10. Load system.prop
     if let Err(e) = crate::module::load_system_prop() {
         warn!("load system.prop failed: {e}");
     }
 
-    // 10. Execute metamodule mount script (OverlayFS)
+    // 11. Execute metamodule mount script (OverlayFS)
     if let Err(e) = metamodule::exec_mount_script(defs::MODULE_DIR) {
         warn!("execute metamodule mount failed: {e}");
     }
-
-    // 11. Execute post-mount stage scripts using the same deadline
-    init_event::run_stage("post-mount", wait);
 
     // 12. Execute service stage scripts (non-blocking)
     init_event::run_stage("service", ScriptWait::NoWait);
 
     // 13. Execute boot-completed stage scripts (non-blocking)
     init_event::run_stage("boot-completed", ScriptWait::NoWait);
-
-    // Drop stock-path leftovers before they get noticed by scanners.
-    cleanup_legacy_paths();
 
     // SUSFS addon (optional): load if staged, then apply default hide rules
     try_load_susfs();
