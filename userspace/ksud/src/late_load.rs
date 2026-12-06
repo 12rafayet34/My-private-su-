@@ -35,10 +35,46 @@ fn dump_process_info(label: &str) {
     );
 }
 
+/// Print the previous boot's kernel panic (if any) to stdout. late-load's
+/// stdout is redirected into the root-script log, so a module-load crash on
+/// this kernel becomes visible on the next attempt.
+fn dump_last_panic() {
+    let Ok(dir) = std::fs::read_dir("/sys/fs/pstore") else { return };
+    for entry in dir.flatten() {
+        let name = entry.file_name();
+        let name = name.to_string_lossy();
+        if !name.starts_with("console-ramoops") && !name.starts_with("dmesg-ramoops") {
+            continue;
+        }
+        let Ok(data) = std::fs::read_to_string(entry.path()) else { continue };
+        println!("--- previous panic ({name}) ---");
+        let mut printed = 0u32;
+        for line in data.lines() {
+            if line.contains("Kernel panic")
+                || line.contains("kernelsu")
+                || line.contains("Call trace")
+                || line.contains("pc :")
+                || line.contains("lr :")
+                || line.contains("Unable to handle")
+                || line.contains("BUG:")
+                || line.contains("Oops")
+            {
+                println!("{line}");
+                printed += 1;
+                if printed >= 60 {
+                    break;
+                }
+            }
+        }
+        println!("--- end previous panic ---");
+    }
+}
+
 pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Result<()> {
     utils::daemonize(false)?;
     info!("late-load command triggered!");
     dump_process_info("late-load start");
+    dump_last_panic();
 
     // 1. Check if KernelSU is already loaded
     if ksuinit::has_kernelsu() {
@@ -70,7 +106,7 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
     }
 
     // We need to reset stdin/stdout/stderr; otherwise, sending file descriptors via cmd transactions
-    // will be blocked by SELinux because its fsec->sid is still u:r:su:s0 instead of u:r:ksu:s0.
+    // will be blocked by SELinux because its fsec->sid is still u:r:su:s0 instead of u:r:dusk:s0.
     utils::reset_std()?;
 
     // Late-load inherits the caller's mount namespace, so switch to init's.

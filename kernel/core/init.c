@@ -212,7 +212,11 @@ int __init kernelsu_init(void)
 #ifdef MODULE
 #ifndef CONFIG_KSU_DEBUG
     kobject_del(&THIS_MODULE->mkobj.kobj);
-    list_del_init(&THIS_MODULE->list); /* hide from /proc/modules */
+    /* Do not list_del_init(&THIS_MODULE->list): unlinking the module from the
+     * kernel's module list corrupts module bookkeeping (module_address/
+     * find_module/refcount teardown) and panics on some kernels. Upstream
+     * KernelSU only calls kobject_del() here, which already hides
+     * /sys/module; /proc/modules stays visible but is unreadable to apps. */
 #endif
 #endif
     return 0;
