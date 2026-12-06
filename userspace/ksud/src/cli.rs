@@ -44,16 +44,16 @@ enum Commands {
 
     /// Load kernelsu.ko and execute late-load stage scripts
     LateLoad {
-        /// Use adb root to execute late-load for jailbreaking by Magica
-        #[arg(long, default_missing_value = "5555", num_args = 0..=1)]
+        /// Use adb root to execute late-load for jailbreaking by Preload
+        #[arg(long = "preload", visible_alias = "magica", default_missing_value = "5555", num_args = 0..=1)]
         magica: Option<u16>,
 
         /// Pass allow_shell=1 when loading kernelsu.ko
         #[arg(long)]
         allow_shell: bool,
 
-        /// Restore adb properties after magica late-load
-        #[arg(long)]
+        /// Restore adb properties after preload late-load
+        #[arg(long = "post-preload", visible_alias = "post-magica")]
         post_magica: bool,
 
         /// Specify kernel KMI version instead of auto-detection
