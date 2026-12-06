@@ -1,6 +1,7 @@
 use anyhow::{Context, Result};
 use log::{info, warn};
 use rustix::cstr;
+use std::os::unix::fs::symlink;
 use std::{process::Command, time::Instant};
 
 use crate::module::{ScriptWait, handle_updated_modules, prune_modules};
@@ -135,7 +136,7 @@ fn link_path(link: &str, target: &str) {
             let _ = std::fs::remove_file(link);
         }
     }
-    if let Err(e) = std::fs::symlink(target, link) {
+    if let Err(e) = symlink(target, link) {
         warn!("cannot link {link} -> {target}: {e}");
     }
 }
