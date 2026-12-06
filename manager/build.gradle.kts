@@ -25,8 +25,8 @@ fun getVersionCode(): Int {
     return 30000 + commitCount
 }
 
-// A neutral, ordinary looking version name: this build is a private manager,
-// not KernelSU, and the version must not hint at the upstream project.
+// Neutral, ordinary looking version name: this is a private manager build, not
+// KernelSU, and the version must not hint at the upstream project.
 fun getVersionName(): String {
-    return "5.5.5"
+    return "3.3.1"
 }

@@ -5,6 +5,12 @@
 #include <linux/cred.h>
 #include <linux/workqueue.h>
 
+// Private build version: reported as 3.3.1 (33100). Version-gated modules such
+// as Zygisk Next abort when the reported KSU_KERNEL_VER_CODE is too small, and
+// the Kbuild fallback is tiny whenever git metadata is unavailable (github
+// actions, DDK containers), so the number is pinned here.
+#undef KSU_VERSION
+#define KSU_VERSION 33100
 #define KERNEL_SU_VERSION KSU_VERSION
 
 extern struct cred *ksu_cred;
