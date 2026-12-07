@@ -71,31 +71,38 @@ fn dump_last_panic() {
     }
 }
 
-/// Enable the kernel's selinux_hide feature, which sanitizes
-/// /sys/fs/selinux status/access replies for app UIDs.
+/// Enable the kernel features that keep a root session out of sight.
 ///
-/// A late load always reloads the policy, so the status counters
-/// (sequence/policyload/avd seqno) are no longer stock and scanners can see
-/// the reload. The hook serves the pre-reload values instead. It only exists
-/// while this module is loaded, so it has to be re-enabled on every late load;
-/// the value is also persisted to the feature config so the Manager switch
-/// reflects reality.
-fn enable_selinux_hide() {
+/// selinux_hide: a late load always reloads the policy, so the status counters
+/// (sequence/policyload/avd seqno) are no longer stock; the hook serves the
+/// pre-reload values to app UIDs.
+///
+/// kernel_umount: module mounts are otherwise visible in an unprivileged
+/// process' /proc/self/mountinfo, which mount scanners treat as a root token.
+///
+/// Both only exist while this module is loaded, so they are re-enabled on every
+/// late load, and persisted to the feature config for the Manager switch.
+fn enable_hide_features() {
     use crate::feature_id::FeatureId;
 
-    let id = FeatureId::SelinuxHide as u32;
+    for (feature, why) in [
+        (FeatureId::SelinuxHide, "policy reload counters hidden"),
+        (FeatureId::KernelUmount, "module mounts hidden from app UIDs"),
+    ] {
+        let id = feature as u32;
 
-    let mut config = crate::feature::load_binary_config().unwrap_or_default();
-    if config.get(&id).copied().unwrap_or(0) != 1 {
-        config.insert(id, 1);
-        if let Err(e) = crate::feature::save_binary_config(&config) {
-            warn!("selinux_hide: persist feature config failed: {e:#}");
+        let mut config = crate::feature::load_binary_config().unwrap_or_default();
+        if config.get(&id).copied().unwrap_or(0) != 1 {
+            config.insert(id, 1);
+            if let Err(e) = crate::feature::save_binary_config(&config) {
+                warn!("{}: persist feature config failed: {e:#}", feature.name());
+            }
         }
-    }
 
-    match crate::ksucalls::set_feature(id, 1) {
-        Ok(()) => info!("selinux_hide: enabled (policy reload hidden from apps)"),
-        Err(e) => warn!("selinux_hide: enable failed: {e:#}"),
+        match crate::ksucalls::set_feature(id, 1) {
+            Ok(()) => info!("{}: enabled ({why})", feature.name()),
+            Err(e) => warn!("{}: enable failed: {e:#}", feature.name()),
+        }
     }
 }
 
@@ -366,8 +373,9 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
         warn!("init features failed: {e}");
     }
 
-    // The policy was reloaded by this late load; hide the reload counters.
-    enable_selinux_hide();
+    // The policy was reloaded by this late load and the modules are mounted;
+    // hide both from app UIDs.
+    enable_hide_features();
 
     // 8. Run the real post-fs-data stage. Module daemons such as zygiskd are
     // started there, and this late load is the only chance to run it this boot;
@@ -376,6 +384,10 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
     if let Err(e) = init_event::on_post_fs_data() {
         warn!("post-fs-data stage failed: {e}");
     }
+
+    // Re-apply: enabling kernel_umount before the mounts exist would leave it
+    // with nothing to hide.
+    enable_hide_features();
 
     // 9. Execute late-load stage scripts with a shared boot deadline
     init_event::run_stage("late-load", wait);
@@ -398,6 +410,10 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
 
     // SUSFS addon (optional): load if staged, then apply default hide rules
     try_load_susfs();
+
+    // Mounts created above (overlay) are hidden for app UIDs only after the
+    // feature observes them.
+    enable_hide_features();
 
     // 14. Restart Manager so it gets a fresh ksu fd from the newly loaded kernel module
     info!("Restarting KernelSU Manager {package_name}...");
