@@ -1,7 +1,6 @@
 use anyhow::{Context, Result};
 use log::{info, warn};
 use rustix::cstr;
-use std::os::unix::fs::symlink;
 use std::{process::Command, time::Instant};
 
 use crate::module::{ScriptWait, handle_updated_modules, prune_modules};
@@ -107,7 +106,7 @@ fn enable_hide_features() {
 }
 
 /// Move the contents of a real legacy directory into the private one, then drop
-/// the legacy directory so it can be replaced by a symlink.
+/// the legacy directory so no stock path name remains on disk.
 fn migrate_dir(legacy: &str, private: &str) {
     let Ok(meta) = std::fs::symlink_metadata(legacy) else {
         return;
@@ -132,44 +131,26 @@ fn migrate_dir(legacy: &str, private: &str) {
     }
 }
 
-fn link_path(link: &str, target: &str) {
-    if let Ok(meta) = std::fs::symlink_metadata(link) {
-        if meta.file_type().is_symlink() {
-            return;
-        }
-        if meta.is_dir() {
-            let _ = std::fs::remove_dir_all(link);
-        } else {
-            let _ = std::fs::remove_file(link);
-        }
-    }
-    if let Err(e) = symlink(target, link) {
-        warn!("cannot link {link} -> {target}: {e}");
-    }
-}
-
-/// Modules (Zygisk Next, Vector, ...) hardcode the stock KernelSU paths:
-/// /data/adb/modules/<id>, /data/adb/ksu/bin, /data/adb/ksud. Our real data
-/// lives in the private dirs, so expose the stock names as symlinks - modules
-/// keep working, and app scanners cannot read /data/adb anyway (it is root
-/// only), while SUSFS hides the paths from anything that could.
-fn link_legacy_paths() {
+/// Detectors scan for the stock KernelSU/Magisk names, so those names must
+/// not exist on disk. Migrate any real legacy directory into the private one,
+/// then delete every legacy name (real dir or leftover symlink). Modules use
+/// the private paths (/data/adb/pmods, /data/adb/.dusk) directly.
+fn remove_legacy_paths() {
     for (legacy, private) in [
         ("/data/adb/modules", "/data/adb/pmods"),
         ("/data/adb/modules_update", "/data/adb/pmods_update"),
         ("/data/adb/ksu", "/data/adb/dusk"),
+        ("/data/adb/ksud", "/data/adb/.dusk"),
     ] {
         migrate_dir(legacy, private);
-        link_path(legacy, private);
+        if let Ok(meta) = std::fs::symlink_metadata(legacy) {
+            if meta.file_type().is_symlink() || meta.is_file() {
+                let _ = std::fs::remove_file(legacy);
+            } else if meta.is_dir() {
+                let _ = std::fs::remove_dir_all(legacy);
+            }
+        }
     }
-
-    // A stale copy of the daemon used to live here; point it at the private one.
-    if let Ok(meta) = std::fs::symlink_metadata("/data/adb/ksud")
-        && !meta.file_type().is_symlink()
-    {
-        let _ = std::fs::remove_file("/data/adb/ksud");
-    }
-    link_path("/data/adb/ksud", "/data/adb/.dusk");
 }
 
 /// Locate a staged SUSFS addon LKM (susfs_guard_lkm-*.ko).
@@ -341,9 +322,9 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
 
     crate::hot_install::clean_trash();
 
-    // Compat: modules resolve /data/adb/modules, /data/adb/ksu and /data/adb/ksud
-    // by name, so expose the private dirs under those names before any script runs.
-    link_legacy_paths();
+    // Stock path names (/data/adb/modules, /data/adb/ksu, /data/adb/ksud) are
+    // scanned by root detectors, so migrate any legacy data and delete them.
+    remove_legacy_paths();
 
     // 5. Handle module updates
     if let Err(e) = handle_updated_modules() {
