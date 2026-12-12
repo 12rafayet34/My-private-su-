@@ -79,7 +79,7 @@ jobs:
 
       - name: Publish prerelease APK
         if: steps.resolve.outputs.skip != '1'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: prerelease
           name: prerelease

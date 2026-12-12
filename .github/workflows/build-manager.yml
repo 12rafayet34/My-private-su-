@@ -338,7 +338,7 @@ jobs:
 
       - name: Publish prerelease APK
         if: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: prerelease
           name: prerelease
