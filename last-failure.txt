@@ -1,0 +1,155 @@
+run_id : 48962677833
+run_no : 30
+sha    : ba812899bc998e9c07cb6fdce3d7b043c62b6ba7
+at     : 2026-12-12T10:27:52Z
+----- last 150 lines -----
+build-manager	Build with Gradle	2026-12-12T10:23:09.6249350Z e: file:///home/runner/work/My-private-su-/My-private-su-/manager/app/src/main/java/com/acme/tileblitz/ui/screen/colorpalette/ColorPaletteScreenMaterial.kt:381:25 No value passed for parameter 'onValueChange'.
+build-manager	Build with Gradle	2026-12-12T10:23:09.6250813Z e: file:///home/runner/work/My-private-su-/My-private-su-/manager/app/src/main/java/com/acme/tileblitz/ui/screen/colorpalette/ColorPaletteScreenMaterial.kt:433:25 None of the following candidates is applicable:
+build-manager	Build with Gradle	2026-12-12T10:23:09.6251639Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.6252729Z fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit:
+build-manager	Build with Gradle	2026-12-12T10:23:09.6253918Z   No parameter with name 'state' found.
+build-manager	Build with Gradle	2026-12-12T10:23:09.6254339Z   No value passed for parameter 'value'.
+build-manager	Build with Gradle	2026-12-12T10:23:09.6254645Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.6255742Z fun Slider(state: SliderState, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ..., thumb: ComposableFunction1<SliderState, Unit> = ..., track: ComposableFunction1<SliderState, Unit> = ...): Unit
+build-manager	Build with Gradle	2026-12-12T10:23:09.6257608Z e: file:///home/runner/work/My-private-su-/My-private-su-/manager/app/src/main/java/com/acme/tileblitz/ui/screen/colorpalette/ColorPaletteScreenMaterial.kt:433:25 No value passed for parameter 'onValueChange'.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7258404Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7258486Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7292398Z FAILURE: Build completed with 2 failures.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7293394Z [Incubating] Problems report is available at: file:///home/runner/work/My-private-su-/My-private-su-/manager/build/reports/problems/problems-report.html
+build-manager	Build with Gradle	2026-12-12T10:23:09.7326282Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7384016Z 1: Task failed with an exception.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7384349Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7416775Z -----------
+build-manager	Build with Gradle	2026-12-12T10:23:09.7417292Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7432493Z * What went wrong:
+build-manager	Build with Gradle	2026-12-12T10:23:09.7432855Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7473185Z Execution failed for task ':app:checkReleaseAarMetadata' (registered by plugin 'com.android.internal.application').
+build-manager	Build with Gradle	2026-12-12T10:23:09.7474099Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7488773Z > A failure occurred while executing com.android.build.gradle.internal.tasks.CheckAarMetadataWorkAction
+build-manager	Build with Gradle	2026-12-12T10:23:09.7489289Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7513501Z    > 6 issues were found when checking AAR metadata:
+build-manager	Build with Gradle	2026-12-12T10:23:09.7514309Z For more on this, please refer to https://docs.gradle.org/9.9.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7543231Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7543555Z 34 actionable tasks: 33 executed, 1 up-to-date
+build-manager	Build with Gradle	2026-12-12T10:23:09.7563438Z        1.  Dependency 'androidx.compose.material3:material3-ripple-android:1.6.0-alpha02' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-12T10:23:09.7564249Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-12T10:23:09.7564642Z            Android APIs.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7564918Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7565195Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7565648Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7566001Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-12T10:23:09.7566460Z            of 37.2.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7593268Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7653628Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-12T10:23:09.7654282Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-12T10:23:09.7713732Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-12T10:23:09.7714374Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-12T10:23:09.7773534Z            on).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7823439Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7844720Z        2.  Dependency 'androidx.compose.material3:material3-android:1.6.0-alpha02' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-12T10:23:09.7873645Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-12T10:23:09.7874288Z            Android APIs.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7874597Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7874866Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7875248Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7875674Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-12T10:23:09.7876059Z            of 37.2.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7876289Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7876593Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-12T10:23:09.7877080Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-12T10:23:09.7877558Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-12T10:23:09.7878007Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-12T10:23:09.7878384Z            on).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7878611Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7879147Z        3.  Dependency 'androidx.compose.foundation:foundation-layout-android:1.14.0-alpha02' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-12T10:23:09.7880657Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-12T10:23:09.7881038Z            Android APIs.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7881287Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7881555Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7881888Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7882205Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-12T10:23:09.7882860Z            of 37.2.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7893880Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7894404Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-12T10:23:09.7894991Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-12T10:23:09.7895511Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-12T10:23:09.7896003Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-12T10:23:09.7896420Z            on).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7896680Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7897196Z        4.  Dependency 'androidx.compose.foundation:foundation-android:1.14.0-alpha02' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-12T10:23:09.7897895Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-12T10:23:09.7898264Z            Android APIs.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7898527Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7898804Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7899144Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7899474Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-12T10:23:09.7899915Z            of 37.2.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7900188Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7900484Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-12T10:23:09.7900958Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-12T10:23:09.7901476Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-12T10:23:09.7901965Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-12T10:23:09.7902370Z            on).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7902892Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7903529Z        5.  Dependency 'androidx.compose.animation:animation-android:1.14.0-alpha02' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-12T10:23:09.7904256Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-12T10:23:09.7904672Z            Android APIs.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7905010Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7905326Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7905725Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7906322Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-12T10:23:09.7907049Z            of 37.2.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7907426Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7907977Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-12T10:23:09.7908636Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-12T10:23:09.7927301Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-12T10:23:09.7931414Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-12T10:23:09.7931899Z            on).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7932192Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7932826Z        6.  Dependency 'androidx.compose.ui:ui-android:1.14.0-alpha02' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-12T10:23:09.7933459Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-12T10:23:09.7933922Z            Android APIs.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7934227Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7934577Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7934950Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7935344Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-12T10:23:09.7935776Z            of 37.2.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7936087Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7936438Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-12T10:23:09.7937492Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-12T10:23:09.7938000Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-12T10:23:09.7938525Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-12T10:23:09.7938926Z            on).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7939147Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7939304Z * Try:
+build-manager	Build with Gradle	2026-12-12T10:23:09.7939635Z > Run with --stacktrace option to get the stack trace.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7940195Z > Run with --info or --debug option to get more log output.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7940690Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7941219Z > Get more help at https://help.gradle.org.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7941623Z ==============================================================================
+build-manager	Build with Gradle	2026-12-12T10:23:09.7941951Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7942123Z 2: Task failed with an exception.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7942463Z -----------
+build-manager	Build with Gradle	2026-12-12T10:23:09.7942879Z * What went wrong:
+build-manager	Build with Gradle	2026-12-12T10:23:09.7943385Z Execution failed for task ':app:compileReleaseKotlin' (registered by plugin 'com.android.internal.application').
+build-manager	Build with Gradle	2026-12-12T10:23:09.7944265Z > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+build-manager	Build with Gradle	2026-12-12T10:23:09.7944895Z    > Kotlin compiler: NONE_APPLICABLE
+build-manager	Build with Gradle	2026-12-12T10:23:09.7945295Z        Kotlin compiler error
+build-manager	Build with Gradle	2026-12-12T10:23:09.7945676Z          None of the following candidates is applicable:
+build-manager	Build with Gradle	2026-12-12T10:23:09.7946093Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7947133Z          fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit:
+build-manager	Build with Gradle	2026-12-12T10:23:09.7948308Z            No parameter with name 'state' found.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7948710Z            No value passed for parameter 'value'.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7949120Z      
+build-manager	Build with Gradle	2026-12-12T10:23:09.7950297Z          fun Slider(state: SliderState, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ..., thumb: ComposableFunction1<SliderState, Unit> = ..., track: ComposableFunction1<SliderState, Unit> = ...): Unit
+build-manager	Build with Gradle	2026-12-12T10:23:09.7951975Z          Location: /home/runner/work/My-private-su-/My-private-su-/manager/app/src/main/java/com/acme/tileblitz/ui/screen/colorpalette/ColorPaletteScreenMaterial.kt:381
+build-manager	Build with Gradle	2026-12-12T10:23:09.7953009Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7953197Z * Try:
+build-manager	Build with Gradle	2026-12-12T10:23:09.7953522Z > Run with --stacktrace option to get the stack trace.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7954003Z > Run with --info or --debug option to get more log output.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7954504Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+build-manager	Build with Gradle	2026-12-12T10:23:09.7955010Z > Get more help at https://help.gradle.org.
+build-manager	Build with Gradle	2026-12-12T10:23:09.7955413Z ==============================================================================
+build-manager	Build with Gradle	2026-12-12T10:23:09.7955739Z 
+build-manager	Build with Gradle	2026-12-12T10:23:09.7955909Z BUILD FAILED in 1m 25s
+build-manager	Build with Gradle	2026-12-12T10:23:10.1206065Z ##[error]Process completed with exit code 1.
