@@ -1,0 +1,155 @@
+run_id : 51934001872
+run_no : 34
+sha    : 8d6ae78db38629bd80e0d5f2c65484ef84531b6c
+at     : 2026-12-26T10:40:22Z
+----- last 150 lines -----
+build-manager	Build with Gradle	2026-12-26T10:23:32.0013442Z > Task :app:buildCMakeRelease[x86_64]
+build-manager	Build with Gradle	2026-12-26T10:23:32.0029891Z C/C++: ninja: Entering directory `/home/runner/work/My-private-su-/My-private-su-/manager/app/.cxx/Release/4h2b4325/x86_64'
+build-manager	Build with Gradle	2026-12-26T10:23:32.0031366Z C/C++: [1/5] Building CXX object CMakeFiles/blitzcore.dir/ksu.cc.o
+build-manager	Build with Gradle	2026-12-26T10:23:32.0032402Z C/C++: [2/5] Building CXX object CMakeFiles/blitzcore.dir/jni.cc.o
+build-manager	Build with Gradle	2026-12-26T10:23:32.0033466Z C/C++: [3/5] Building CXX object CMakeFiles/adbroot.dir/adbroot.cc.o
+build-manager	Build with Gradle	2026-12-26T10:23:32.0035015Z C/C++: [4/5] Linking CXX shared library /home/runner/work/My-private-su-/My-private-su-/manager/app/build/intermediates/cxx/Release/4h2b4325/obj/x86_64/libblitzcore.so
+build-manager	Build with Gradle	2026-12-26T10:23:32.0037029Z C/C++: [5/5] Linking CXX shared library /home/runner/work/My-private-su-/My-private-su-/manager/app/build/intermediates/cxx/Release/4h2b4325/obj/x86_64/libadbroot.so
+build-manager	Build with Gradle	2026-12-26T10:23:32.1013186Z 
+build-manager	Build with Gradle	2026-12-26T10:23:32.1013802Z > Task :app:mergeReleaseJniLibFolders
+build-manager	Build with Gradle	2026-12-26T10:23:33.9072125Z > Task :app:mergeReleaseNativeLibs
+build-manager	Build with Gradle	2026-12-26T10:23:35.9034442Z > Task :app:checkReleaseDuplicateClasses
+build-manager	Build with Gradle	2026-12-26T10:23:36.4044338Z > Task :app:stripReleaseDebugSymbols
+build-manager	Build with Gradle	2026-12-26T10:23:36.4045287Z > Task :app:generateReleaseBuildConfig
+build-manager	Build with Gradle	2026-12-26T10:23:36.4046273Z > Task :app:protobufDummy UP-TO-DATE
+build-manager	Build with Gradle	2026-12-26T10:23:36.5013558Z > Task :app:extractReleaseNativeSymbolTables
+build-manager	Build with Gradle	2026-12-26T10:23:36.8052123Z > Task :app:compileReleaseAidl
+build-manager	Build with Gradle	2026-12-26T10:23:37.3012969Z > Task :app:extractIncludeReleaseProto
+build-manager	Build with Gradle	2026-12-26T10:23:37.3015046Z > Task :app:extractProto
+build-manager	Build with Gradle	2026-12-26T10:23:37.3022744Z > Task :app:extractReleaseProto
+build-manager	Build with Gradle	2026-12-26T10:23:37.3023975Z > Task :app:mergeReleaseNativeDebugMetadata
+build-manager	Build with Gradle	2026-12-26T10:23:37.5014342Z > Task :app:generateReleaseProto
+build-manager	Build with Gradle	2026-12-26T10:23:37.5015144Z > Task :app:generateReleaseResValues
+build-manager	Build with Gradle	2026-12-26T10:23:37.6012413Z > Task :app:extractReleaseSupportedLocales
+build-manager	Build with Gradle	2026-12-26T10:23:37.6021719Z > Task :app:mapReleaseSourceSetPaths
+build-manager	Build with Gradle	2026-12-26T10:23:38.7042148Z > Task :app:generateReleaseResources
+build-manager	Build with Gradle	2026-12-26T10:23:38.7043220Z > Task :app:generateReleaseLocaleConfig
+build-manager	Build with Gradle	2026-12-26T10:23:38.8022484Z > Task :app:processReleaseNavigationResources
+build-manager	Build with Gradle	2026-12-26T10:23:39.1012998Z > Task :app:packageReleaseResources
+build-manager	Build with Gradle	2026-12-26T10:23:39.5042432Z > Task :app:javaPreCompileRelease
+build-manager	Build with Gradle	2026-12-26T10:23:39.6032368Z > Task :app:parseReleaseLocalResources
+build-manager	Build with Gradle	2026-12-26T10:23:39.6049730Z > Task :app:mergeReleaseArtProfile
+build-manager	Build with Gradle	2026-12-26T10:23:39.7028482Z > Task :app:checkReleaseAarMetadata FAILED
+build-manager	Build with Gradle	2026-12-26T10:23:39.7032564Z > Task :app:compileReleaseNavigationResources
+build-manager	Build with Gradle	2026-12-26T10:23:39.7033506Z > Task :app:generateReleaseRFile
+build-manager	Build with Gradle	2026-12-26T10:23:39.8023468Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798280543174.json
+build-manager	Build with Gradle	2026-12-26T10:23:39.8024680Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8025712Z [Incubating] Problems report is available at: file:///home/runner/work/My-private-su-/My-private-su-/manager/build/reports/problems/problems-report.html
+build-manager	Build with Gradle	2026-12-26T10:23:39.8061540Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8065426Z FAILURE: Build failed with an exception.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8065853Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8093640Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8094279Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8095992Z * What went wrong:
+build-manager	Build with Gradle	2026-12-26T10:23:39.8096289Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8097347Z Execution failed for task ':app:checkReleaseAarMetadata' (registered by plugin 'com.android.internal.application').
+build-manager	Build with Gradle	2026-12-26T10:23:39.8099092Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8101252Z > A failure occurred while executing com.android.build.gradle.internal.tasks.CheckAarMetadataWorkAction
+build-manager	Build with Gradle	2026-12-26T10:23:39.8102148Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8102702Z    > 6 issues were found when checking AAR metadata:
+build-manager	Build with Gradle	2026-12-26T10:23:39.8104044Z For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8107430Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8107919Z 34 actionable tasks: 33 executed, 1 up-to-date
+build-manager	Build with Gradle	2026-12-26T10:23:39.8111472Z        1.  Dependency 'androidx.compose.material3:material3-ripple-android:1.6.0-alpha03' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-26T10:23:39.8113033Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-26T10:23:39.8113977Z            Android APIs.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8114646Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8115461Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8116413Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8117287Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-26T10:23:39.8118328Z            of 37.2.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8119010Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8119861Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-26T10:23:39.8121268Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-26T10:23:39.8122458Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-26T10:23:39.8123593Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-26T10:23:39.8124537Z            on).
+build-manager	Build with Gradle	2026-12-26T10:23:39.8125135Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8126225Z        2.  Dependency 'androidx.compose.material3:material3-android:1.6.0-alpha03' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-26T10:23:39.8128000Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-26T10:23:39.8129413Z            Android APIs.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8130071Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8130757Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8131768Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8132529Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-26T10:23:39.8133516Z            of 37.2.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8134155Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8134952Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-26T10:23:39.8136074Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-26T10:23:39.8137198Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-26T10:23:39.8138281Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-26T10:23:39.8139246Z            on).
+build-manager	Build with Gradle	2026-12-26T10:23:39.8139856Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8141113Z        3.  Dependency 'androidx.compose.foundation:foundation-android:1.14.0-alpha03' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-26T10:23:39.8142585Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-26T10:23:39.8143492Z            Android APIs.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8144128Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8144795Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8145605Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8146363Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-26T10:23:39.8147299Z            of 37.2.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8147901Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8148650Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-26T10:23:39.8149738Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-26T10:23:39.8150813Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-26T10:23:39.8152185Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-26T10:23:39.8153101Z            on).
+build-manager	Build with Gradle	2026-12-26T10:23:39.8153699Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8154773Z        4.  Dependency 'androidx.compose.animation:animation-android:1.14.0-alpha03' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-26T10:23:39.8156135Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-26T10:23:39.8157027Z            Android APIs.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8157913Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8158683Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8159513Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8160288Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-26T10:23:39.8161629Z            of 37.2.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8162253Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8163028Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-26T10:23:39.8164175Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-26T10:23:39.8165342Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-26T10:23:39.8166685Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-26T10:23:39.8167670Z            on).
+build-manager	Build with Gradle	2026-12-26T10:23:39.8168248Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8169405Z        5.  Dependency 'androidx.compose.foundation:foundation-layout-android:1.14.0-alpha03' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-26T10:23:39.8171228Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-26T10:23:39.8172168Z            Android APIs.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8173056Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8177523Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8178421Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8179298Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-26T10:23:39.8180300Z            of 37.2.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8181382Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8182218Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-26T10:23:39.8183721Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-26T10:23:39.8185197Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-26T10:23:39.8186338Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-26T10:23:39.8187336Z            on).
+build-manager	Build with Gradle	2026-12-26T10:23:39.8188018Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8189109Z        6.  Dependency 'androidx.compose.ui:ui-android:1.14.0-alpha03' requires libraries and applications that
+build-manager	Build with Gradle	2026-12-26T10:23:39.8190619Z            depend on it to compile against version 37.2 or later of the
+build-manager	Build with Gradle	2026-12-26T10:23:39.8191895Z            Android APIs.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8192596Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8193336Z            :app is currently compiled against android-37.0.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8194217Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8195059Z            Recommended action: Update this project to use a newer compileSdk
+build-manager	Build with Gradle	2026-12-26T10:23:39.8196051Z            of 37.2.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8196725Z      
+build-manager	Build with Gradle	2026-12-26T10:23:39.8197484Z            Note that updating a library or application's compileSdk (which
+build-manager	Build with Gradle	2026-12-26T10:23:39.8198683Z            allows newer APIs to be used) can be done separately from updating
+build-manager	Build with Gradle	2026-12-26T10:23:39.8199829Z            targetSdk (which opts the app in to new runtime behavior) and
+build-manager	Build with Gradle	2026-12-26T10:23:39.8201132Z            minSdk (which determines which devices the app can be installed
+build-manager	Build with Gradle	2026-12-26T10:23:39.8202092Z            on).
+build-manager	Build with Gradle	2026-12-26T10:23:39.8202510Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8202853Z * Try:
+build-manager	Build with Gradle	2026-12-26T10:23:39.8203602Z > Run with --stacktrace option to get the stack trace.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8204633Z > Run with --info or --debug option to get more log output.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8205800Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+build-manager	Build with Gradle	2026-12-26T10:23:39.8206939Z > Get more help at https://help.gradle.org.
+build-manager	Build with Gradle	2026-12-26T10:23:39.8207609Z 
+build-manager	Build with Gradle	2026-12-26T10:23:39.8208009Z BUILD FAILED in 1m 26s
+build-manager	Build with Gradle	2026-12-26T10:23:40.3339780Z ##[error]Process completed with exit code 1.
